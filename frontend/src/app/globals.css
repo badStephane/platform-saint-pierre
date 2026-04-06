@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+/* Plateforme de demandes de messe - Design System
+   Esthétique sacrée, chaleureuse et élégante
+   Couleurs: Bordeaux, Or, Crème, Bois chaud */
+
+:root {
+  /* Couleurs principales (HSL sans hsl() pour pouvoir faire hsl(var(--...))) */
+  --background: 30 25% 97%;
+  --foreground: 20 15% 15%;
+
+  --card: 30 30% 99%;
+  --card-foreground: 20 15% 15%;
+
+  --popover: 30 30% 99%;
+  --popover-foreground: 20 15% 15%;
+
+  /* Bordeaux - couleur principale */
+  --primary: 350 65% 30%;
+  --primary-foreground: 30 30% 98%;
+
+  /* Crème dorée - secondaire */
+  --secondary: 35 35% 92%;
+  --secondary-foreground: 20 15% 20%;
+
+  /* Or liturgique */
+  --accent: 42 80% 50%;
+  --accent-foreground: 20 15% 15%;
+
+  --muted: 30 15% 92%;
+  --muted-foreground: 20 10% 45%;
+
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 30 20% 88%;
+  --input: 30 20% 88%;
+  --ring: 350 65% 30%;
+
+  --radius: 0.625rem;
+
+  /* Couleurs sémantiques supplémentaires */
+  --success: 142 71% 35%;
+  --success-foreground: 0 0% 100%;
+
+  --warning: 38 92% 50%;
+  --warning-foreground: 20 15% 15%;
+
+  /* Gradients */
+  --gradient-sacred: linear-gradient(
+    135deg,
+    hsl(350 65% 30%) 0%,
+    hsl(350 50% 22%) 100%
+  );
+  --gradient-gold: linear-gradient(
+    135deg,
+    hsl(42 80% 50%) 0%,
+    hsl(38 75% 45%) 100%
+  );
+  --gradient-warm: linear-gradient(
+    180deg,
+    hsl(30 25% 97%) 0%,
+    hsl(35 30% 94%) 100%
+  );
+
+  /* Ombres */
+  --shadow-soft: 0 4px 20px -4px hsl(20 15% 15% / 0.08);
+  --shadow-elevated: 0 12px 40px -8px hsl(20 15% 15% / 0.12);
+  --shadow-glow: 0 0 40px -8px hsl(42 80% 50% / 0.3);
+
+  /* Sidebar */
+  --sidebar-background: 30 20% 95%;
+  --sidebar-foreground: 20 15% 20%;
+  --sidebar-primary: 350 65% 30%;
+  --sidebar-primary-foreground: 30 30% 98%;
+  --sidebar-accent: 35 35% 92%;
+  --sidebar-accent-foreground: 20 15% 20%;
+  --sidebar-border: 30 20% 88%;
+  --sidebar-ring: 350 65% 30%;
+}
+
+.dark {
+  --background: 20 15% 8%;
+  --foreground: 30 25% 95%;
+
+  --card: 20 15% 10%;
+  --card-foreground: 30 25% 95%;
+
+  --popover: 20 15% 10%;
+  --popover-foreground: 30 25% 95%;
+
+  --primary: 350 55% 45%;
+  --primary-foreground: 30 30% 98%;
+
+  --secondary: 20 15% 15%;
+  --secondary-foreground: 30 25% 95%;
+
+  --accent: 42 70% 55%;
+  --accent-foreground: 20 15% 10%;
+
+  --muted: 20 15% 18%;
+  --muted-foreground: 30 15% 60%;
+
+  --destructive: 0 62% 45%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 20 15% 18%;
+  --input: 20 15% 18%;
+  --ring: 350 55% 45%;
+
+  --sidebar-background: 20 15% 10%;
+  --sidebar-foreground: 30 25% 95%;
+  --sidebar-primary: 350 55% 45%;
+  --sidebar-primary-foreground: 30 30% 98%;
+  --sidebar-accent: 20 15% 15%;
+  --sidebar-accent-foreground: 30 25% 95%;
+  --sidebar-border: 20 15% 18%;
+  --sidebar-ring: 350 55% 45%;
+}
+
+@theme inline {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, "Times New Roman", serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: var(--gradient-warm);
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Cormorant Garamond", ui-serif, Georgia, "Times New Roman", serif;
+    @apply font-semibold tracking-tight;
+  }
+
+  a {
+    @apply underline-offset-4;
+  }
+
+  ::selection {
+    background: hsl(42 80% 50% / 0.25);
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply min-h-screen;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-4xl px-4;
+  }
+
+  .card {
+    background-color: hsl(var(--card));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    @apply border border-border backdrop-blur;
+  }
+
+  .card-header {
+    @apply border-b px-6 py-5;
+    border-color: hsl(var(--border));
+  }
+
+  .card-body {
+    @apply px-6 py-6;
+  }
+
+  .badge-info {
+    @apply rounded-xl border px-4 py-3 text-sm;
+    background-color: hsl(var(--secondary));
+    border-color: hsl(var(--border));
+    color: hsl(var(--sidebar-foreground));
+  }
+
+  .input {
+    @apply w-full rounded-xl border px-3 py-2.5 text-sm outline-none transition bg-card text-foreground;
+    border-color: hsl(var(--input));
+  }
+
+  .input:focus {
+    box-shadow: 0 0 0 2px hsl(var(--ring) / 0.4), var(--shadow-soft);
+    border-color: hsl(var(--ring));
+  }
+
+  .help {
+    @apply mt-1 text-sm;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition;
+    background: var(--gradient-sacred);
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.02);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .btn-primary:disabled {
+    @apply cursor-not-allowed opacity-60;
+    box-shadow: none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition border;
+    background-color: hsl(var(--secondary));
+    border-color: hsl(var(--border));
+    color: hsl(var(--secondary-foreground));
+  }
+
+  .btn-secondary:hover {
+    background-color: hsl(35 35% 90%);
+  }
+
+  .alert-error {
+    @apply rounded-xl border px-4 py-3 text-sm;
+    background-color: hsl(0 84% 60% / 0.08);
+    border-color: hsl(0 84% 60% / 0.25);
+    color: hsl(var(--destructive));
+  }
+
+  .text-gradient-sacred {
+    background: var(--gradient-sacred);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-sacred {
+    background: var(--gradient-sacred);
+  }
+
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .bg-gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .ornament-cross::before {
+    content: "✝";
+    color: hsl(var(--accent));
+    opacity: 0.6;
+  }
+
+  .ornament-line {
+    @apply h-px w-16 bg-gradient-to-r from-transparent via-accent to-transparent;
+  }
+}

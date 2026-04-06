@@ -1,0 +1,22 @@
+{
+  "name": "mass-intentions-platform",
+  "version": "1.0.0",
+  "description": "Plateforme web de demandes de messe avec paiement en ligne",
+  "scripts": {
+    "dev": "chmod +x start-dev.sh && ./start-dev.sh",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "build": "npm run build:backend && npm run build:frontend",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm start"
+  },
+  "keywords": ["messe", "paroisse", "paiement", "stripe", "catholic"],
+  "author": "Paroisse Saint-Pierre",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
